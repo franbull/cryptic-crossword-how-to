@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<script>
+window.addEventListener("load", function(evt) {
+
+    var input = document.getElementById("input");
+    var titleInput = document.getElementById("title-input");
+    var ws;
+
+
+		function openWebsocket() {
+        if (ws) {
+            return false;
+        }
+			ws = new WebSocket("wss://argybargy.corp.ts.net/cryptic/ws/join?id={{.ID}}");
+        ws.onmessage = function(evt) {
+					m = JSON.parse(evt.data);
+					if (m.Kind === "title") {
+						document.getElementById("title").textContent = m.Content;
+					} else if (m.Kind === "players") {
+						pnames = []
+						for (var p in m.Players) {
+							pnames.push(p)
+						}
+						pnames.sort()
+						parent = document.getElementById("players")
+						parent.textContent = ""
+						for (n of pnames) {
+							p = m.Players[n]
+							el = document.createElement("tr")
+							el.className = "player"
+
+							unEl = document.createElement("td")
+							unEl.textContent = n
+							unEl.className = "username"
+							el.appendChild(unEl)
+
+							iEl = document.createElement("td")
+							iEl.textContent = p.Guessed ? "✅": "⋯"
+							iEl.className = "guessed"
+							el.appendChild(iEl)
+
+							if (m.Reveal) {
+								gEl = document.createElement("td")
+								gEl.textContent = p.Guess
+								gEl.className = "guess"
+								el.appendChild(gEl)
+							}
+
+							parent.appendChild(el)
+						}
+					}
+        }
+    };
+		openWebsocket();
+
+    document.getElementById("send").onclick = function(evt) {
+        if (!ws) {
+            return false;
+        }
+			ws.send(JSON.stringify({"Kind": "guess", "Content": input.value}));
+        return false;
+    };
+    document.getElementById("title-button").onclick = function(evt) {
+        if (!ws) {
+            return false;
+        }
+				ws.send(JSON.stringify({"Kind": "title", "Content": titleInput.value}));
+        return false;
+    };
+    document.getElementById("reset-button").onclick = function(evt) {
+        if (!ws) {
+            return false;
+        }
+				ws.send(JSON.stringify({"Kind": "reset", "Content": ""}));
+        return false;
+    };
+    document.getElementById("reveal-button").onclick = function(evt) {
+        if (!ws) {
+            return false;
+        }
+				ws.send(JSON.stringify({"Kind": "reveal", "Content": ""}));
+        return false;
+    };
+    document.getElementById("hide-button").onclick = function(evt) {
+        if (!ws) {
+            return false;
+        }
+				ws.send(JSON.stringify({"Kind": "hide", "Content": ""}));
+        return false;
+    };
+
+});
+</script>
+<style>
+body {
+	background-color: #fffff2;
+	font-family: sans-serif;
+	margin-left: 200px;
+	margin-top: 100px;
+}
+.player{
+	padding: 15px;
+	.username {
+		font-weight: bold;
+	}
+	.guess {
+		background-color: #ffffd2;
+	}
+}
+</style>
+	</head>
+	<body>
+		<h1> Everybody Guess </h1>
+		<h3 id="title"></h3>
+		<table id="players" style="max-height: 70vh;overflow-y: scroll;"></table>
+		<div>
+			<p><input id="input" type="text" value="Hello world!">
+			<button id="send">Guess</button>
+		</div>
+		{{if .Admin}}
+			<div>
+				<p><input id="title-input" type="text" value="">
+				<button id="title-button">Title</button>
+			</div>
+			<button id="reset-button">Reset</button>
+			<button id="reveal-button">Reveal</button>
+			<button id="hide-button">Hide</button>
+		{{end}}
+
+	</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+<style>
+body {
+	background-color: #fffff2;
+	div.example {
+		background-color: #ffffd2;
+	}
+	p.answer {
+		color: #ffffd4;
+	}
+	font-family: sans-serif;
+	margin-left: 200px;
+	margin-top: 100px;
+}
+</style>
+		<script>
+window.addEventListener("load", function(evt) {
+	for (let el of document.getElementsByClassName("example")) {
+		el.onclick = function(evt) {
+			answerEl = el.querySelector(".answer")
+			console.log(answerEl)
+			answerEl.style['color'] = "black"
+		}
+	}
+});
+</script>
+	</head>
+	<body>
+		<h1> How to solve cryptic crossword clues </h1>
+		<div>
+			<p><strong>Crosswords</strong>: there's clues typically straightforwards definitions. They fit into a grid.</p>
+			<p><strong>Cryptic Crosswords</strong>: the clues look like nonsense, or maybe kind of like a clue but to something else entirely. Secretly a cryptic crossword clue contains a clue and also some sort of wordplay that gets you to the same definition. It's not explicit which bit of the clue is the straightforward definition.</p>
+		</div>
+
+		<h2> For example </h2>
+		<div class="example">
+			<p class="clue"></p>
+			<p class="answer"></p>
+		</div>
+		<div class="example">
+			<p class="clue">Retires unexpectedly, gets booed (4,2,3)</p>
+			<p class="answer">GOES TO BED</p>
+		</div>
+		<div class="example">
+			<p class="clue">Naan, say, acquired with rent money? (9)</p>
+			<p class="answer">FLATBREAD</p>
+		</div>
+		<div class="example">
+			<p class="clue">Seven, plus one soldier in the ascendant (5)</p>
+			<p class="answer">EIGHT</p>
+		</div>
+		<div class="example">
+			<p class="clue">What a builder might know: where to find "complain" and "fish" in the dictionary (9)</p>
+			<p class="answer">CARPENTRY</p>
+		</div>
+
+		<div>~~~~~~~</div>
+
+		<h2> Types of clue </h2>
+
+		<h5>Anagram</h5>
+		<div>definition + mixed up letters of the answer + some kind of indication you're supposed to mix some letters up</div>
+		<div class="example">
+			<p class="clue">Senator arranged crime (7)</p>
+			<p class="answer">TREASON</p>
+		</div>
+		<div class="example">
+			<p class="clue">Kind of awful desecration (11)</p>
+			<p class="answer">CONSIDERATE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Liberally salt the roast, say? Who does that anymore? (5,2,4,4)</p>
+			<p class="answer">THAT'S SO LAST YEAR</p>
+		</div>
+		<div class="example">
+			<p class="clue">One of Hawaii's many redistributed leis (4)</p>
+			<p class="answer">ISLE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Implied attic is a mess (5)</p>
+			<p class="answer">TACIT</p>
+		</div>
+
+		<h5>Hidden Word</h5>
+		<div>the answer is actually right there in the clue + some kind of indication of where it is</div>
+		<div class="example">
+			<p class="clue">Some have altered meat (4)</p>
+			<p class="answer">VEAL</p>
+		</div>
+		<div class="example">
+			<p class="clue">Could be Wight or Lewis, (Lewis) partially! (4)</p>
+			<p class="answer">ISLE</p>
+		</div>
+		<div class="example">
+			<p class="clue">A nymph in the chorus (4)</p>
+			<p class="answer">ECHO</p>
+		</div>
+		<div class="example">
+			<p class="clue">Burger topping extracted from lychee seed (6)</p>
+			<p class="answer">CHEESE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Drink held by Popeye's oyl at teatime (3,5)</p>
+			<p class="answer">SOY LATTE</p>
+		</div>
+
+		<h5>Sounds like</h5>
+		<div>kinda sounds like it</div>
+		<div class="example">
+			<p class="clue">Excited as Oscar’s announced (4)</p>
+			<p class="answer">WILD</p>
+		</div>
+		<div class="example">
+			<p class="clue">Delivered hotel's legal documents (5)</p>
+			<p class="answer">WRITS</p>
+		</div>
+		<div class="example">
+			<p class="clue">Grandfather, among others, discussed cat's features (5)</p>
+			<p class="answer">CLAWS</p>
+		</div>
+
+		<h5>Double definition</h5>
+		<div>Both halves of the clue are definitions!</div>
+		<div class="example">
+			<p class="clue">Search scrub (5)</p>
+			<p class="answer">SCOUR</p>
+		</div>
+		<div class="example">
+			<p class="clue">Tours streets, and wishes one hadn't (4)</p>
+			<p class="answer">RUES</p>
+		</div>
+		<div class="example">
+			<p class="clue">Endured tiresome person (4)</p>
+			<p class="answer">BORE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Edgy present, perhaps (5)</p>
+			<p class="answer">TENSE</p>
+		</div>
+		<div class="example">
+			<p class="clue">"Speedy Snoop Dogg" for Calvin Broadus, eg (5)</p>
+			<p class="answer">RAPID</p>
+		</div>
+		<div class="example">
+			<p class="clue">It may no longer cut a chestnut (3,3)</p>
+			<p class="answer">OLD SAW</p>
+		</div>
+		<div class="example">
+			<p class="clue">Fibber is the winner of an Idaho beauty pageant? (9)</p>
+			<p class="answer">MISSTATER</p>
+		</div>
+		<div class="example">
+			<p class="clue">Space for French newlywed? (7)</p>
+			<p class="answer">LEGROOM</p>
+		</div>
+
+		<h5>Futz with the letters in the words in some way</h5>
+		<div>Take the first letters of some words, alternate letters, etc. Put a word backwards, put a word inside another word.</div>
+		<div class="example">
+			<p class="clue">Initially get a good joke (3)</p>
+			<p class="answer">GAG</p>
+		</div>
+		<div class="example">
+			<p class="clue">In favour of republican entering Post Office (3)</p>
+			<p class="answer">PRO</p>
+		</div>
+		<div class="example">
+			<p class="clue">Deity’s pet comes back (3)</p>
+			<p class="answer">GOD</p>
+		</div>
+		<div class="example">
+			<p class="clue">Oddly envied First Lady? (3)</p>
+			<p class="answer">EVE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Intensity regularly dropped in avian protection (4)</p>
+			<p class="answer">NEST</p>
+		</div>
+		<div class="example">
+			<p class="clue">They're slippery parts of 'enry 'iggins' shoes (4)</p>
+			<p class="answer">EELS</p>
+		</div>
+		<h5>Charade / assemblage</h5>
+		<div>The most common type of clue. Mix and match a bunch of the above techniques and jam them together. Sometimes a word means just its initial letter.</div>
+		<div class="example">
+			<p class="clue">Qualify to get drink for ID (8)</p>
+			<p class="answer">PASSPORT</p>
+		</div>
+		<div class="example">
+			<p class="clue">Beer ingredient: yellow teas stirred (5)</p>
+			<p class="answer">YEAST</p>
+		</div>
+		<div class="example">
+			<p class="clue">Neutralize Roman poet clutching slip with ease, initially (8)</p>
+			<p class="answer">OVERRIDE</p>
+		</div>
+		<div class="example">
+			<p class="clue">Mr Helms is working inventor (6)</p>
+			<p class="answer">EDISON</p>
+		</div>
+		<div class="example">
+			<p class="clue">Rose after the start, interrupting my stroll (5)</p>
+			<p class="answer">MOSEY</p>
+		</div>
+		<div class="example">
+			<p class="clue">With buff back muscles doing a flip they're resolute (9)</p>
+			<p class="answer">STALWARTS</p>
+		</div>
+		<div class="example">
+			<p class="clue">TikTok etc, therefore claim idea is deranged (6, 5)</p>
+			<p class="answer">SOCIAL MEDIA</p>
+		</div>
+		<div class="example">
+			<p class="clue">Quiet location for milk... shake</p>
+			<p class="answer">SHUDDER</p>
+		</div>
+
+		<h5>Some resources</h5>
+		<div>
+			<p><a href="https://www.theguardian.com/crosswords/series/quick-cryptic">Guardian Quick Cryptic</a></p>
+		</div>
+		<div>
+			<p><a href="https://www.newyorker.com/puzzles-and-games-dept/articles/a-starter-pack-for-the-cryptic-crossword-curious">New Yorker beginner series</a></p>
+		</div>
+		<div>
+			<p><a href="https://www.minutecryptic.com/">Minute Cryptic</a></p>
+		</div>
+		<div>
+			<p><a href="https://crypticallstars.com">Buy books</a></p>
+		</div>
+		<div>
+			<p><a href="https://coxrathvon.com/">Print puzzles</a></p>
+		</div>
+	</body>
+</html>
